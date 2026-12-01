@@ -6,7 +6,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-pytest.importorskip("homeassistant")  # CI installs only Pillow, segno and pytest
+pytest.importorskip("homeassistant")  # CI installs it; local runs may not have it
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 

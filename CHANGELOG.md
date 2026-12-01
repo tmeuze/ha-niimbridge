@@ -7,6 +7,11 @@ All notable changes to NiimBridge, newest first. Versions follow [Semantic Versi
 ### Changed
 
 - README reorganised: status and warranty at the top, a diagram of how a print travels, getting started, then the reference sections. Wording simplified throughout.
+- README explains that **Auto** label size falls back to the custom size after a Home Assistant restart, until hass-niimbot has read the roll again.
+
+### Fixed
+
+- CI never installed Home Assistant, so the bridge tests (lookup, routing and label settings) were skipped there. It now installs the latest release and runs them, plus a new check that the modules import.
 
 
 ## [0.4.0] - 2026-11-24

@@ -4,7 +4,7 @@ Working notes for NiimBridge. Delete this file once the open items below
 have been confirmed on real hardware, since from then on the changelog and
 README carry the story.
 
-**Last updated:** 2026-11-24, after releasing v0.4.0.
+**Last updated:** 2026-12-01. The latest release is v0.4.0.
 
 ## What works
 
@@ -12,7 +12,9 @@ README carry the story.
   Verified by hand against a self-hosted HomeBox and Home Assistant.
   That test predates routing and the asset ID and
   location lookup.
-- 28 unit tests pass, and CI (HACS validation and hassfest) passes on main.
+- 34 tests pass against Home Assistant 2026.11.3. Until 2026-12-01, CI didn't
+  install Home Assistant, so it skipped the bridge tests (lookup, routing and
+  label settings) and ran only the rest.
 
 ## What isn't verified
 
@@ -20,9 +22,12 @@ README carry the story.
   tests cover the lookup against a fake, not the live integration.
 - **Routing between two real printers.** The D110-M and a B1 are available,
   but only fakes have been run.
-- **The Auto label size.** The attribute names read from the Cloud Label
-  Info sensor were taken from hass-niimbot's source and haven't been
+- **The Auto label size on a live printer.** The sensor and attribute names
+  NiimBridge reads match the hass-niimbot 4.4.3 source, but they haven't been
   checked against a live sensor (VERIFY).
+- **hass-niimbot 4.4.x.** Printing was last tried by hand before these
+  releases. The `niimbot.print` service file didn't change between 4.3.8 and
+  4.4.3.
 - **Density and label type on other models.** The failure on the D110-M is
   understood; a plain D110 and the B1 haven't been tried with the defaults.
 
@@ -32,8 +37,7 @@ README carry the story.
   and label type to Printer default on existing entries.
 - Put the current command from Configure into `HBOX_LABEL_MAKER_PRINT_COMMAND`
   on the HomeBox server. Routing needs the two size headers.
-- Delete three empty files in `homebox-templates/` that a shell mistake
-  created (names like `niimbot-30 15x.json`). They are untracked.
+- Update hass-niimbot to 4.4.3.
 
 ## What the earlier notes got wrong
 
