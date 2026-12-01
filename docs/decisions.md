@@ -114,3 +114,22 @@ template; one webhook per printer, which HomeBox can't choose between.
 
 **What would justify revisiting:** HomeBox gaining a per-template print
 command, or a template field NiimBridge could read to pick a printer.
+
+## 9. CI tests against the latest Home Assistant, unpinned
+
+**Chosen:** the test job installs whatever Home Assistant release is current,
+on Python 3.14, and runs daily with the rest of the workflow (2026-12-01).
+
+**Why:** until then CI skipped every test that needed Home Assistant. The
+integration runs inside whatever version the user upgrades to, so a new
+release that breaks it should show up quickly.
+
+**What it cost:** a build can go red with no change here, and Home Assistant
+is not held back by the dependency release-age cooldown. It is installed only
+in the test job and isn't shipped. The `homeassistant` minimum in `hacs.json`
+(2024.6.0) is still not tested (VERIFY).
+
+**Rejected:** pinning a version, which goes stale and hides breakage.
+
+**What would justify revisiting:** frequent red builds from upstream churn, or
+a bad Home Assistant release reaching CI, in which case add the cooldown.

@@ -143,6 +143,8 @@ hass-niimbot can read the loaded roll's details from the printer's RFID tag. Tur
 
 This needs a roll with an RFID tag. With other rolls the sensor has no size, and NiimBridge falls back to the custom width and height in its options.
 
+The same fallback applies after a Home Assistant restart: hass-niimbot doesn't restore the roll's details, so **Auto** uses your custom size until hass-niimbot has read the roll again. That also affects routing between printers, so set the custom size to the roll you normally use. With hass-niimbot 4.4.0 or newer, going by its source, the details stay available if the printer switches off after the roll has been read.
+
 ### Multiple printers
 
 Each NiimBridge entry drives one printer, with its own settings, webhook URL and preview image. Add the integration once per printer (Settings → Devices & services → NiimBridge → **Add service**) and give each its own label size.
@@ -178,7 +180,7 @@ pip install pillow segno pytest pytest-asyncio homeassistant
 python -m pytest -q tests -o asyncio_mode=auto
 ```
 
-Tests that need Home Assistant skip themselves when it isn't installed. Edit `custom_components/niimbridge/manifest.json` only through `json.load` and `json.dump`; `tests/test_manifest.py` guards it. Start reading at `bridge.py` (request handling and routing) and `renderer.py` (the label drawing). See [AGENTS.md](AGENTS.md) for working rules.
+Tests that need Home Assistant skip themselves when it isn't installed. CI installs the latest Home Assistant, runs all of them, and repeats daily. Edit `custom_components/niimbridge/manifest.json` only through `json.load` and `json.dump`; `tests/test_manifest.py` guards it. Start reading at `bridge.py` (request handling and routing) and `renderer.py` (the label drawing). See [AGENTS.md](AGENTS.md) for working rules.
 
 ## Licence
 
