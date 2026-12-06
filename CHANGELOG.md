@@ -19,6 +19,7 @@ Documentation and testing only. The integration's code is unchanged since 0.4.0.
 
 ### Docs
 
+- Changelog entries now have a type and a pull request or commit link, and entries that were missing were added. ([#8](https://github.com/tmeuze/ha-niimbridge/pull/8))
 - README reorganised, with status and warranty at the top, a diagram of how a print travels, then getting started and reference, so a newcomer can find their way. Added notes on architecture, decisions, security, credits and current state. ([#6](https://github.com/tmeuze/ha-niimbridge/pull/6), `2920d20`)
 - README explains that **Auto** label size falls back to the custom size after a Home Assistant restart, until hass-niimbot has read the roll again. ([#7](https://github.com/tmeuze/ha-niimbridge/pull/7), `9eb093d`)
 
